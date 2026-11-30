@@ -47,7 +47,7 @@ export function HeroScene() {
         animate={reducedMotion ? undefined : { opacity: 1, scale: 1, rotate: [0, 1.5, 0], y: [0, -10, 0] }}
         transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], y: { duration: 5.8, repeat: Infinity, ease: "easeInOut" }, rotate: { duration: 7.5, repeat: Infinity, ease: "easeInOut" } }}
       >
-        <Image src="/products/polo.webp" alt="Homelite Polo ceiling fan" width={620} height={620} priority />
+        <Image src="/products/polo.webp" alt="Homelite Polo ceiling fan" width={620} height={451} priority />
       </motion.div>
       <motion.div
         className="hero-torch"
@@ -55,7 +55,7 @@ export function HeroScene() {
         animate={reducedMotion ? undefined : { opacity: 1, x: 0, y: [0, 10, 0], rotate: [-5, -2, -5] }}
         transition={{ duration: 1, delay: 0.12, ease: [0.16, 1, 0.3, 1], y: { duration: 4.6, repeat: Infinity, ease: "easeInOut" }, rotate: { duration: 6.4, repeat: Infinity, ease: "easeInOut" } }}
       >
-        <Image src="/products/pointer.webp" alt="Homelite Pointer torch" width={380} height={480} priority />
+        <Image src="/products/pointer.webp" alt="Homelite Pointer torch" width={380} height={301} priority />
       </motion.div>
       <motion.span
         className="range-note"
