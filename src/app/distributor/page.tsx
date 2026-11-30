@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { InquiryForm } from "@/components/inquiry-form";
+export const metadata:Metadata={title:"Become a Homelite Distributor",description:"Apply to discuss Homelite distribution opportunities in your territory.",alternates:{canonical:"/distributor"}};
+export default function Distributor(){return <section className="lead-wrap"><div className="container lead-layout"><div className="lead-context"><span className="eyebrow">Distributor network</span><h1>Grow your territory with Homelite.</h1><p>Tell us about your firm, market and industry experience. Applications are reviewed based on business fit and territory requirements; submitting the form does not confirm an appointment.</p></div><InquiryForm mode="distributor" cta="Submit distributor application"/></div></section>}

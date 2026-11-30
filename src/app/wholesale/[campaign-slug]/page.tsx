@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { InquiryForm } from "@/components/inquiry-form";
+import { ProductGrid } from "@/components/product-card";
+import { getCatalog } from "@/lib/catalog";
+export async function generateStaticParams(){return (await getCatalog()).campaigns.map(c=>({"campaign-slug":c.slug}))}
+export async function generateMetadata({params}:{params:Promise<{"campaign-slug":string}>}):Promise<Metadata>{const {"campaign-slug":slug}=await params;const c=(await getCatalog()).campaigns.find(x=>x.slug===slug);return c?{title:c.headline,description:c.supportingText,alternates:{canonical:`/wholesale/${slug}`}}:{}}
+export default async function CampaignPage({params}:{params:Promise<{"campaign-slug":string}>}){const {"campaign-slug":slug}=await params;const {campaigns,products}=await getCatalog();const c=campaigns.find(x=>x.slug===slug);if(!c)notFound();const featured=products.filter(p=>c.productSlugs.includes(p.slug)||(c.category&&p.category===c.category)).slice(0,8);return <><section className="campaign-hero"><div className="container campaign-grid"><div><span className="eyebrow light">{c.eyebrow}</span><h1>{c.headline}</h1><p>{c.supportingText}</p></div><div className="campaign-image"><Image src={c.image} alt="Homelite campaign product" fill sizes="50vw" priority/></div></div></section>{featured.length>0&&<section className="section section-cream"><div className="container"><div className="section-head"><div><span className="eyebrow">Campaign selection</span><h2>Products for your market.</h2></div></div><ProductGrid products={featured}/></div></section>}<section className="lead-wrap"><div className="container lead-layout"><div className="lead-context"><span className="eyebrow">Take the next step</span><h1>{c.cta}</h1><p>{c.thankYouMessage}</p></div><InquiryForm mode={c.formMode} campaign={c.slug} cta={c.cta}/></div></section></>}

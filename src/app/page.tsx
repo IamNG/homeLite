@@ -1,69 +1,16 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Factory, Handshake, PackageCheck } from "lucide-react";
+import { HeroScene } from "@/components/hero-scene";
+import { ProductGrid } from "@/components/product-card";
+import { Reveal } from "@/components/reveal";
+import { getCatalog } from "@/lib/catalog";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+export default async function Home(){const {products,categories}=await getCatalog();const featured=products.filter(p=>p.featured).slice(0,8);return <>
+  <section className="hero"><div className="hero-noise"/><div className="container hero-grid"><Reveal className="hero-copy"><span className="eyebrow light">Homelite by Speedex Batteries (India)</span><h1>Wholesale torches, fans &amp; batteries<br/><em>that move business.</em></h1><p>A single B2B product catalogue for wholesalers, distributors and dealers across India—built for range, clarity and channel growth.</p><div className="hero-range-tags"><span>Rechargeable torches</span><span>Fans</span><span>Batteries</span><span>Cooler pumps</span></div><div className="hero-actions"><Link className="button magnetic-button" href="/products">Explore catalogue <ArrowRight size={18}/></Link><Link className="button button-ghost" href="/wholesale-enquiry">Request wholesale quote</Link></div><div className="trust-line"><span><Factory/>Manufacturer-backed range</span><span><Handshake/>Business enquiries only</span></div></Reveal><HeroScene/></div></section>
+  <section className="metrics"><div className="container"><div><strong>39</strong><span>product models</span></div><div><strong>7</strong><span>product categories</span></div><div><strong>B2B</strong><span>wholesale focus</span></div><div><strong>India</strong><span>manufacturer-backed</span></div></div></section>
+  <section className="section"><div className="container"><Reveal><div className="section-head"><div><span className="eyebrow">A range for every channel</span><h2>Built around real market demand.</h2></div><Link className="text-link" href="/products">View all 39 products <ArrowRight size={17}/></Link></div></Reveal><div className="category-grid">{categories.map((c,i)=><Reveal delay={i*.055} key={c.slug}><Link className={`category-card category-${i%3}`} href={`/categories/${c.slug}`}><div><span>0{i+1}</span><p>{c.eyebrow}</p><h3>{c.name}</h3></div><Image src={c.image} alt={c.name} width={320} height={260}/><ArrowRight className="category-arrow"/></Link></Reveal>)}</div></div></section>
+  <section className="section section-cream"><div className="container"><Reveal><div className="section-head"><div><span className="eyebrow">Selected products</span><h2>Channel-ready bestsellers.</h2></div></div></Reveal><Reveal delay={.08}><ProductGrid products={featured}/></Reveal></div></section>
+  <section className="section b2b"><div className="container b2b-grid"><Reveal><span className="eyebrow light">Why Homelite</span><h2>Designed for stronger distribution.</h2><p>A focused range, catalogue-backed product information and a team that understands the needs of wholesalers, dealers and regional distributors.</p><Link className="button" href="/distributor">Discuss distribution <ArrowRight size={18}/></Link></Reveal><Reveal delay={.12}><div className="benefit-list"><article><PackageCheck/><div><h3>Broad portfolio</h3><p>Multiple categories let channel partners serve varied local demand.</p></div></article><article><BadgeCheck/><div><h3>Clear product information</h3><p>Dedicated pages and available specifications simplify buyer discussions.</p></div></article><article><Handshake/><div><h3>Business-first enquiries</h3><p>Every website and campaign enquiry reaches one wholesale lead pipeline.</p></div></article></div></Reveal></div></section>
+  <section className="cta-band"><div className="container"><div><span className="eyebrow">Start a conversation</span><h2>Tell us what your market needs.</h2></div><Link className="button" href="/wholesale-enquiry">Request wholesale quote <ArrowRight size={18}/></Link></div></section>
+  </>}

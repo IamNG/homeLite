@@ -1,0 +1,5 @@
+import type { MetadataRoute } from "next";
+import { getCatalog } from "@/lib/catalog";
+import { SITE_URL } from "@/lib/site";
+import { guides } from "@/data/guides";
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{const {products,categories,campaigns}=await getCatalog();const fixed=["","/about","/products","/resources","/wholesale-enquiry","/distributor","/contact","/privacy","/terms"];return [...fixed.map(path=>({url:`${SITE_URL}${path}`,changeFrequency:"monthly" as const,priority:path===""?1:.7})),...categories.map(c=>({url:`${SITE_URL}/categories/${c.slug}`,changeFrequency:"weekly" as const,priority:.8})),...products.map(p=>({url:`${SITE_URL}/products/${p.slug}`,changeFrequency:"weekly" as const,priority:.75})),...guides.map(guide=>({url:`${SITE_URL}/resources/${guide.slug}`,lastModified:guide.updatedAt,changeFrequency:"monthly" as const,priority:.8})),...campaigns.map(c=>({url:`${SITE_URL}/wholesale/${c.slug}`,changeFrequency:"weekly" as const,priority:.6}))]}

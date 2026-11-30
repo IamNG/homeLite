@@ -1,0 +1,54 @@
+html,
+body {
+  overflow-x: hidden;
+}
+
+.logo {
+  display: block;
+  width: 190px;
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.logo-light {
+  width: 220px;
+}
+
+.hero-copy,
+.hero-grid > *,
+.nav > * {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .logo {
+    width: 170px;
+  }
+
+  .logo-light {
+    width: 205px;
+  }
+
+  .container {
+    min-width: 0;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    letter-spacing: -2.3px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-copy > p {
+    max-width: 100%;
+  }
+
+  .consent-banner {
+    max-width: calc(100vw - 28px);
+  }
+}

@@ -1,0 +1,163 @@
+/* Logo-led palette: sourced from the supplied Homelite Torch catalogue cover. */
+:root {
+  --green: #0a426d;
+  --green-2: #062b49;
+  --orange: #ee3829;
+  --cream: #f5f8fb;
+  --ink: #102c42;
+  --muted: #607588;
+  --line: #d7e3ec;
+  --brand-red: #ee3829;
+  --brand-blue: #0a4f88;
+  --brand-teal: #228d99;
+  --brand-amber: #ff9d23;
+}
+
+.site-header {
+  height: 88px;
+  background: rgba(255,255,255,.97);
+  border-bottom-color: #dde8ef;
+  box-shadow: 0 8px 28px rgba(6,43,73,.055);
+}
+
+.brand-lockup { display: flex; align-items: center; gap: 14px; }
+
+.brand-context {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 1px solid #dce6ed;
+  color: var(--brand-blue);
+  font-size: 10px;
+  line-height: 1.15;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-context b { font-size: 10px; }
+.brand-context small { color: #8193a2; font-size: 9px; letter-spacing: .04em; text-transform: none; }
+.nav nav a { font-weight: 600; }
+.nav nav a:hover { color: var(--brand-red); }
+
+.button { background: var(--brand-red); }
+.button:hover { background: #cf2b22; }
+.button-ghost:hover { background: rgba(255,255,255,.1); }
+.button:hover { box-shadow: 0 15px 26px rgba(238,56,41,.26); }
+
+.hero {
+  background:
+    radial-gradient(circle at 76% 42%, rgba(34,141,153,.38), transparent 28%),
+    radial-gradient(circle at 36% 88%, rgba(255,157,35,.13), transparent 30%),
+    linear-gradient(116deg, #062c4a 0%, #0a426d 59%, #073a62 100%);
+}
+
+.hero-copy .eyebrow.light { color: #ffb252; }
+.hero h1 em { color: #ff6a4d; }
+.hero-copy > p { color: #d1e0eb; }
+.hero-products .glow { background: radial-gradient(circle, rgba(45,154,161,.68) 0, transparent 66%); }
+.hero-orbit-one { border-color: rgba(179,223,227,.27); }
+.hero-orbit-two { border-color: rgba(255,157,35,.38); }
+.hero-orbit::after { background: var(--brand-amber); box-shadow: 0 0 18px rgba(255,157,35,.82); }
+.range-note { background: rgba(4,38,64,.72); border-left-color: var(--brand-red); }
+.trust-line { color: #bfd5e2; }
+
+.hero-range-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
+.hero-range-tags span {
+  padding: 7px 10px;
+  border: 1px solid rgba(200,227,234,.26);
+  border-radius: 99px;
+  color: #d9eaf2;
+  background: rgba(255,255,255,.055);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.metrics { border-bottom-color: #dbe6ed; }
+.metrics strong { color: var(--brand-blue); }
+.metrics .container > div::after { background: linear-gradient(90deg, var(--brand-red), var(--brand-amber), transparent); }
+
+.section-cream { background: #f2f7fa; }
+.category-card { background: #eaf4f6; border-color: #dcebf0; }
+.category-grid > div:nth-child(2) .category-card, .category-grid > div:nth-child(6) .category-card { background: #fbefe5; }
+.category-grid > div:nth-child(3) .category-card, .category-grid > div:nth-child(7) .category-card { background: #e9eef8; }
+.category-card:hover { border-color: rgba(238,56,41,.42); box-shadow: 0 25px 50px rgba(6,43,73,.16); }
+.category-card img { filter: drop-shadow(0 20px 18px rgba(6,43,73,.15)); }
+.product-card { border-color: #d9e4eb; box-shadow: 0 5px 16px rgba(6,43,73,.045); }
+.product-card:hover { box-shadow: 0 28px 52px rgba(6,43,73,.17); }
+.product-image { background: linear-gradient(140deg, #fbfcfd 0%, #edf4f7 100%); }
+.product-image::after { background: linear-gradient(135deg, transparent 42%, rgba(238,56,41,.12)); }
+.product-copy > span, .eyebrow { color: var(--brand-red); }
+
+.b2b {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(34,141,153,.32), transparent 28%),
+    linear-gradient(120deg, #062b49, #0a426d);
+}
+.benefit-list article { border-bottom-color: rgba(189,221,236,.18); }
+.benefit-list svg { color: var(--brand-amber); }
+.cta-band { background: #e7f1f5; }
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(34,141,153,.32), transparent 24%),
+    linear-gradient(122deg, #05243e 0%, #062d4c 65%, #07395e 100%);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  left: -225px;
+  bottom: -270px;
+  border: 1px solid rgba(255,157,35,.28);
+  border-radius: 50%;
+}
+
+.footer-grid { position: relative; }
+.footer-brand { align-items: flex-start !important; }
+.footer-logo-panel {
+  position: relative;
+  display: inline-flex;
+  padding: 11px 14px 23px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-top: 4px solid var(--brand-red);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 18px 38px rgba(0,0,0,.2);
+}
+
+.footer-logo-panel::after {
+  content: "B2B PRODUCT CATALOGUE";
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  color: var(--brand-blue);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.footer-logo-panel .logo, .footer-logo-panel .logo-light { width: 205px; }
+.footer-brand > p { max-width: 355px !important; color: #c7dae5 !important; }
+.manufacturer-lockup { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.manufacturer-lockup span { color: #8fb4c8; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.manufacturer-lockup strong { color: #fff; font-size: 14px; }
+.site-footer a:hover { color: #ffb252; }
+.footer-bottom { position: relative; border-top-color: rgba(189,221,236,.15); color: #91b1c1; }
+.footer-bottom a:last-child { color: #ffb252; }
+
+@media (max-width: 900px) {
+  .brand-context { display: none; }
+}
+
+@media (max-width: 600px) {
+  .site-header { height: 72px; }
+  .hero-range-tags { margin-top: 18px; }
+  .hero-range-tags span { font-size: 10px; padding: 6px 8px; }
+  .footer-logo-panel .logo, .footer-logo-panel .logo-light { width: 185px; }
+}
